@@ -1,0 +1,30 @@
+{
+  "name": "Daily US 6-City Solar & Commercial Permit Leads (Apify Standby MCP)",
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [{ "field": "days", "triggerAtHour": 8 }] } },
+      "name": "Daily 8AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://pearlescent-sugarpine--us-building-solar-permits-mcp.apify.actor/search?permitCategory=solar&maxItems=25",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {}
+      },
+      "name": "Fetch US 6-City Solar Permits",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Daily 8AM Trigger": {
+      "main": [[{ "node": "Fetch US 6-City Solar Permits", "type": "main", "index": 0 }]]
+    }
+  }
+}

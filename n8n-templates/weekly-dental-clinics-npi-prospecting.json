@@ -1,0 +1,29 @@
+{
+  "name": "Weekly US Specialty Medical & Dental Clinics NPI Prospecting",
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [{ "field": "weeks", "triggerAtDay": [1], "triggerAtHour": 8 }] } },
+      "name": "Weekly Monday Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://pearlescent-sugarpine--us-specialty-clinics-npi-mcp.apify.actor/search?taxonomyDescription=Dental&state=CA&maxItems=50",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "name": "Fetch Type-2 Dental Clinics (Zero PII)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    }
+  ],
+  "connections": {
+    "Weekly Monday Trigger": {
+      "main": [[{ "node": "Fetch Type-2 Dental Clinics (Zero PII)", "type": "main", "index": 0 }]]
+    }
+  }
+}

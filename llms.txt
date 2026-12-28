@@ -1,0 +1,10 @@
+# B2B Public Data MCP Servers (llms.txt)
+
+> Production pure-HTTP Model Context Protocol (MCP) servers for B2B lead generation, municipal permits, US/EU government procurement, US medical clinics (NPI Type-2), and Atlassian Marketplace intelligence.
+
+## MCP Endpoints (JSON-RPC 2.0 POST /mcp & REST GET /search)
+- US 6-City Building & Solar Permits MCP: https://apify.com/pearlescent_sugarpine/us-building-solar-permits-mcp | Endpoint: https://pearlescent-sugarpine--us-building-solar-permits-mcp.apify.actor/mcp
+- US Federal Government Contracts MCP: https://apify.com/pearlescent_sugarpine/us-federal-gov-contracts-mcp | Endpoint: https://pearlescent-sugarpine--us-federal-gov-contracts-mcp.apify.actor/mcp
+- EU TED Public Procurement Tenders MCP: https://apify.com/pearlescent_sugarpine/eu-ted-procurement-tenders-mcp | Endpoint: https://pearlescent-sugarpine--eu-ted-procurement-tenders-mcp.apify.actor/mcp
+- US Specialty Medical & Dental Clinics NPI MCP: https://apify.com/pearlescent_sugarpine/us-specialty-clinics-npi-mcp | Endpoint: https://pearlescent-sugarpine--us-specialty-clinics-npi-mcp.apify.actor/mcp
+- Atlassian Marketplace Apps & Intel MCP: https://apify.com/pearlescent_sugarpine/atlassian-marketplace-intel-mcp | Endpoint: https://pearlescent-sugarpine--atlassian-marketplace-intel-mcp.apify.actor/mcp

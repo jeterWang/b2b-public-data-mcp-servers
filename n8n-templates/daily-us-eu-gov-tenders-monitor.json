@@ -1,0 +1,46 @@
+{
+  "name": "Daily US Federal + EU TED Government Tenders Monitor",
+  "nodes": [
+    {
+      "parameters": { "rule": { "interval": [{ "field": "days", "triggerAtHour": 9 }] } },
+      "name": "Daily 9AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://pearlescent-sugarpine--us-federal-gov-contracts-mcp.apify.actor/search?keyword=cloud&maxItems=20",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "name": "Fetch US Federal Awards",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 220]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://pearlescent-sugarpine--eu-ted-procurement-tenders-mcp.apify.actor/search?keyword=cloud&maxItems=20",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "name": "Fetch EU TED Tenders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 400]
+    }
+  ],
+  "connections": {
+    "Daily 9AM Trigger": {
+      "main": [
+        [
+          { "node": "Fetch US Federal Awards", "type": "main", "index": 0 },
+          { "node": "Fetch EU TED Tenders", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  }
+}
